@@ -1,0 +1,96 @@
+#fileBrowse {
+    background-color: #D9D9D9;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: left;
+}
+#filterShow {
+    background-color: #D9D9D9;
+    border: none;
+    border-radius: 8px;
+}
+#filterShow:checked {
+    background-color: #FF6B00;
+    border: none;
+    border-radius: 8px;
+}
+#lineNumberArea {
+    background-color: #D9D9D9;
+    border: none;
+    border-radius: 8px;
+    font: Inter;
+    font-size: 16px;
+    text-align: left;
+}
+#codeField {
+    background: transparent;
+    border: none;
+    font: Inter;
+    font-size: 16px;
+    text-align: left;
+}
+QScrollBar:vertical{
+    background: #D9D9D9;
+    border: none;
+    width: 15px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical{
+    background-color: transparent;
+    border-radius: 7px;
+    min-height: 24px;
+}
+QScrollBar::add-line:vertical{
+    height: 0px;
+    border: none;
+}
+QScrollBar::sub-line:vertical{
+    height: 0px;
+    border: none;
+}
+QScrollBar::add-page:vertical{
+    background: none;
+}
+QScrollBar::sub-page:vertical{
+    background: none;
+}
+QMainWindow, #centralwidget {
+    background-color: #EFEFEF;
+}
+QWidget, #form{
+    background-color: #D9D9D9;
+    border: none;
+    border-radius: 6px;
+}
+#arrowLeft{
+    background-color: #A4A4A4;
+    border: none;
+    border-radius: 6px;
+}
+#arrowRight{
+    background-color: #A4A4A4;
+    border: none;
+    border-radius: 6px;
+}
+#arrowLeft:enabled{
+    background-color: #FF6B00;
+    border: none;
+    border-radius: 6px;
+}
+#arrowRight:enabled{
+    background-color: #FF6B00;
+    border: none;
+    border-radius: 6px;
+}
+#searchCount{
+    background-color: #A4A4A4;
+    border: none;
+    border-radius: 6px;
+}
+#searchLine{
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+}
