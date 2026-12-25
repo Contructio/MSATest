@@ -32,15 +32,16 @@
     text-align: left;
 }
 QScrollBar:vertical{
-    background: #D9D9D9;
+    background: #EFEFEF;
     border: none;
     width: 15px;
     margin: 0px;
 }
 QScrollBar::handle:vertical{
-    background-color: transparent;
+    background-color: #D9D9D9;
     border-radius: 7px;
     min-height: 24px;
+    max-height: 90px;
 }
 QScrollBar::add-line:vertical{
     height: 0px;

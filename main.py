@@ -3,14 +3,12 @@ import sys
 from bisect import bisect_left, bisect_right
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QFileDialog, QMessageBox, QTextEdit
 from PySide6.QtGui import QIcon, QTextCharFormat, QColor, QTextCursor
+from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QFileDialog, QMessageBox, QTextEdit
 
-from LineNumberArea import LineNumberArea
 from SearchEngine import SearchEngine
 from main_window_ui import Ui_MainWindow
 from search_widget import Ui_Form
-
 
 
 class SearchOverlay(QWidget):
@@ -20,11 +18,13 @@ class SearchOverlay(QWidget):
         self.ui = Ui_Form()
         self.ui.setupUi(self)
 
+
 class MainWindow(QMainWindow):
     _current_index = -1
-    _matches = []
+
     def __init__(self):
         super(MainWindow, self).__init__()
+        _matches = []
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.searchWidget = SearchOverlay(parent=self.ui.codeField)
@@ -42,34 +42,36 @@ class MainWindow(QMainWindow):
         self.searchWidget.ui.searchLine.returnPressed.connect(self.on_search_submitted)
         self.searchWidget.ui.arrowLeft.clicked.connect(self.se.previous_match)
         self.searchWidget.ui.arrowRight.clicked.connect(self.se.next_match)
-        self.updateSearchPosition()
+        self.update_search_position()
 
     def resizeEvent(self, event, /):
         super().resizeEvent(event)
-        self.updateSearchPosition()
+        self.update_search_position()
 
     def showEvent(self, event, /):
         super().showEvent(event)
-        self.updateSearchPosition()
+        self.update_search_position()
 
-    def updateSearchPosition(self):
+    def update_search_position(self):
         x = self.ui.codeField.viewport().width() - self.searchWidget.width() - 8
-        y = 8
+        y = 0
         self.searchWidget.move(x, y)
 
     def open_file(self):
-        file_path, _ =QFileDialog.getOpenFileName(self, 'Открыть файл', '', 'G-code files (*.ngc)')
+        file_path, _ = QFileDialog.getOpenFileName(self, 'Открыть файл', '', 'G-code files (*.ngc)')
         if not file_path: return
         try:
             file = open(file_path, 'r', encoding='utf-8', errors='replace')
             content = file.read()
             file.close()
         except OSError as e:
-            QMessageBox.warning(self,'Ошибка', 'Файл не удалось прочитать.')
+            QMessageBox.warning(self, 'Ошибка', 'Файл не удалось прочитать.')
             return
         self.se.set_text(content)
         self.ui.fileBrowse.setText(file_path)
         self.ui.codeField.setPlainText(content)
+        self.resize_line_number_area()
+        self.update_search_position()
 
     def on_search_submitted(self):
         self.se.search(self.searchWidget.ui.searchLine.text())
@@ -82,15 +84,14 @@ class MainWindow(QMainWindow):
             self.searchWidget.ui.arrowLeft.setDisabled(True)
             self.searchWidget.ui.arrowRight.setDisabled(True)
         else:
-            show_index = 0
-            show_matches = 0
             if current_index < 998:
-                show_index = str(current_index+1)
+                show_index = str(current_index + 1)
             else:
                 show_index = '999+'
             if len(matches) < 999:
                 show_matches = str(len(matches))
-            else: show_matches = '999+'
+            else:
+                show_matches = '999+'
             self.searchWidget.ui.searchCount.setText(f"{show_index} из {show_matches}")
             self.searchWidget.ui.arrowLeft.setEnabled(True)
             self.searchWidget.ui.arrowRight.setEnabled(True)
@@ -103,7 +104,6 @@ class MainWindow(QMainWindow):
                 self.ui.codeField.setTextCursor(cursor)
                 self.ui.codeField.centerCursor()
         self.highlight_matches()
-
 
     def highlight_matches(self):
 
@@ -142,6 +142,11 @@ class MainWindow(QMainWindow):
             sel.cursor = c
             selections.append(sel)
         self.ui.codeField.setExtraSelections(selections)
+
+    def resize_line_number_area(self):
+        digits_count = max(1, len(str(self.ui.codeField.blockCount())))
+        one_digit_width = self.ui.lineNumberArea.fontMetrics().horizontalAdvance('1')
+        self.ui.lineNumberArea.setFixedWidth(digits_count * one_digit_width + 16)
 
 
 if __name__ == "__main__":
